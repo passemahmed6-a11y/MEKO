@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mero | قصة حب لا تنتهي</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700;900&family=Tajawal:wght@300;400;700;900&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', 'Tajawal', sans-serif;
+            background: #000;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* الخلفية المتحركة بنجوم وقلوب */
+        .magic-bg {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at bottom, #1B2735 0%, #090A0F 100%);
+            z-index: -1;
+        }
+
+        /* نجوم متحركة */
+        .stars {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            animation: rotateStars 200s linear infinite;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+
+        @keyframes rotateStars {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; transform: scale(0.8); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        /* قلوب متحركة 3D */
+        .hearts-3d {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            perspective: 1000px;
+        }
+
+        .heart-3d {
+            position: absolute;
+            color: rgba(255, 77, 77, 0.6);
+            font-size: 30px;
+            filter: drop-shadow(0 0 15px rgba(255, 0, 0, 0.5));
+            animation: float3D 8s infinite;
+            transform-style: preserve-3d;
+        }
+
+        @keyframes float3D {
+            0% { transform: translateZ(-500px) rotateY(0deg) scale(0.5); opacity: 0; }
+            50% { transform: translateZ(200px) rotateY(180deg) scale(1.5); opacity: 0.8; }
+            100% { transform: translateZ(-500px) rotateY(360deg) scale(0.5); opacity: 0; }
+        }
+
+        /* الكارت الرئيسي - تصميم فاخر */
+        .love-card {
+            width: 90%;
+            max-width: 900px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border-radius: 50px;
+            padding: 50px;
+            box-shadow: 
+                0 30px 60px rgba(0, 0, 0, 0.5),
+                0 0 0 2px rgba(255, 77, 77, 0.3),
+                0 0 30px rgba(255, 77, 77, 0.5);
+            position: relative;
+            z-index: 10;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            animation: cardGlow 3s infinite;
+        }
+
+        @keyframes cardGlow {
+            0%, 100% { box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5), 0 0 0 2px rgba(255, 77, 77, 0.3), 0 0 30px rgba(255, 77, 77, 0.5); }
+            50% { box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5), 0 0 0 4px rgba(255, 107, 107, 0.6), 0 0 60px rgba(255, 77, 77, 0.8); }
+        }
+
+        /* تاج الحب */
+        .crown {
+            position: absolute;
+            top: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 60px;
+            filter: drop-shadow(0 0 20px gold);
+            animation: crownFloat 3s infinite;
+        }
+
+        @keyframes crownFloat {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(-10px); }
+        }
+
+        /* الاسم بشكل خرافي */
+        .love-name {
+            text-align: center;
+            margin: 30px 0;
+            position: relative;
+        }
+
+        .glitch-text {
+            font-size: 120px;
+            font-weight: 900;
+            text-transform: uppercase;
+            position: relative;
+            text-shadow: 
+                0.05em 0 0 rgba(255, 0, 0, 0.75),
+                -0.025em -0.05em 0 rgba(0, 255, 255, 0.75),
+                0.025em 0.05em 0 rgba(0, 255, 0, 0.75);
+            animation: glitch 500ms infinite;
+            display: inline-block;
+            color: white;
+            background: linear-gradient(45deg, #ff6b6b, #ffd93d, #6c5ce7, #a8e6cf);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            filter: drop-shadow(0 0 30px rgba(255, 107, 107, 0.8));
+        }
+
+        .glitch-text::before,
+        .glitch-text::after {
+            content: 'MERO';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .glitch-text::before {
+            animation: glitch-offset 0.3s infinite linear;
+            color: #ff0000;
+            z-index: -1;
+        }
+
+        .glitch-text::after {
+            animation: glitch-offset 0.2s infinite linear reverse;
+            color: #00ff00;
+            z-index: -2;
+        }
+
+        @keyframes glitch {
+            0% { transform: translate(0); }
+            20% { transform: translate(-2px, 2px); }
+            40% { transform: translate(-2px, -2px); }
+            60% { transform: translate(2px, 2px); }
+            80% { transform: translate(2px, -2px); }
+            100% { transform: translate(0); }
+        }
+
+        @keyframes glitch-offset {
+            0% { transform: translate(0); }
+            20% { transform: translate(-3px, 3px); }
+            40% { transform: translate(-3px, -3px); }
+            60% { transform: translate(3px, 3px); }
+            80% { transform: translate(3px, -3px); }
+            100% { transform: translate(0); }
+        }
+
+        /* النص المتوهج */
+        .glowing-text {
+            font-size: 30px;
+            text-align: center;
+            margin: 40px 0;
+            position: relative;
+        }
+
+        .glowing-text span {
+            display: inline-block;
+            animation: glowPulse 2s infinite;
+            color: white;
+            text-shadow: 
+                0 0 10px #ff6b6b,
+                0 0 20px #ff6b6b,
+                0 0 40px #ff6b6b,
+                0 0 80px #ff6b6b;
+            font-weight: 700;
+            margin: 0 10px;
+        }
+
+        @keyframes glowPulse {
+            0%, 100% { opacity: 0.8; text-shadow: 0 0 10px #ff6b6b, 0 0 20px #ff6b6b, 0 0 40px #ff6b6b; }
+            50% { opacity: 1; text-shadow: 0 0 20px #ff6b6b, 0 0 40px #ff6b6b, 0 0 80px #ff6b6b, 0 0 160px #ff6b6b; }
+        }
+
+        /* الكاونتر الرومانسي */
+        .romantic-counter {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 50px 0;
+            flex-wrap: wrap;
+        }
+
+        .counter-item {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 30px;
+            min-width: 150px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            animation: counterFloat 3s infinite;
+        }
+
+        .counter-item:nth-child(1) { animation-delay: 0s; }
+        .counter-item:nth-child(2) { animation-delay: 0.5s; }
+        .counter-item:nth-child(3) { animation-delay: 1s; }
+
+        @keyframes counterFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .counter-number {
+            font-size: 60px;
+            font-weight: 900;
+            color: #ff6b6b;
+            text-shadow: 0 0 20px rgba(255, 107, 107, 0.5);
+            line-height: 1;
+        }
+
+        .counter-label {
+            font-size: 18px;
+            color: white;
+            margin-top: 10px;
+            opacity: 0.8;
+        }
+
+        /* رسالة الحب */
+        .love-letter {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 30px;
+            border-radius: 30px;
+            margin: 40px 0;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .love-letter::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(255, 107, 107, 0.1), transparent);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .love-letter p {
+            color: white;
+            font-size: 24px;
+            line-height: 1.8;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            font-weight: 300;
+        }
+
+        .love-letter strong {
+            color: #ff6b6b;
+            font-size: 32px;
+            font-weight: 900;
+            display: block;
+            margin: 20px 0;
+        }
+
+        /* الأزرار المتحركة */
+        .magic-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 50px 0 20px;
+        }
+
+        .magic-btn {
+            padding: 20px 50px;
+            font-size: 20px;
+            border: none;
+            border-radius: 60px;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            background: linear-gradient(45deg, #ff6b6b, #ff8e8e);
+            color: white;
+            box-shadow: 0 10px 30px rgba(255, 107, 107, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .magic-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .magic-btn:hover::before {
+            left: 100%;
+        }
+
+        .magic-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 20px 40px rgba(255, 107, 107, 0.8);
+        }
+
+        .magic-btn.secondary {
+            background: linear-gradient(45deg, #6c5ce7, #a363d9);
+            box-shadow: 0 10px 30px rgba(108, 92, 231, 0.5);
+        }
+
+        /* الرسالة المخفية */
+        .hidden-message {
+            display: none;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 40px;
+            border-radius: 30px;
+            margin-top: 30px;
+            text-align: center;
+            animation: messageAppear 0.5s;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .hidden-message.show {
+            display: block;
+        }
+
+        @keyframes messageAppear {
+            from {
+                opacity: 0;
+                transform: translateY(50px) scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .hidden-message h2 {
+            color: white;
+            font-size: 40px;
+            margin-bottom: 20px;
+        }
+
+        .hidden-message p {
+            color: white;
+            font-size: 24px;
+            line-height: 1.6;
+        }
+
+        /* الإيموجيات الطايرة */
+        .floating-emoji {
+            position: fixed;
+            pointer-events: none;
+            font-size: 40px;
+            animation: flyEmoji 3s forwards;
+            z-index: 1000;
+        }
+
+        @keyframes flyEmoji {
+            0% {
+                transform: translate(0, 0) rotate(0deg) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(var(--tx), var(--ty)) rotate(360deg) scale(0);
+                opacity: 0;
+            }
+        }
+
+        /* توقيع */
+        .signature {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 18px;
+            margin-top: 30px;
+            font-style: italic;
+        }
+
+        .signature span {
+            color: #ff6b6b;
+            font-size: 24px;
+        }
+
+        /* رسبونسيف للجوال */
+        @media (max-width: 768px) {
+            .love-card {
+                padding: 30px;
+            }
+            
+            .glitch-text {
+                font-size: 60px;
+            }
+            
+            .counter-item {
+                min-width: 120px;
+            }
+            
+            .counter-number {
+                font-size: 40px;
+            }
+            
+            .love-letter p {
+                font-size: 18px;
+            }
+            
+            .magic-btn {
+                padding: 15px 30px;
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- الخلفية السحرية -->
+    <div class="magic-bg">
+        <div class="stars" id="stars"></div>
+        <div class="hearts-3d" id="hearts3D"></div>
+    </div>
+
+    <!-- الكارت الرئيسي -->
+    <div class="love-card">
+        
+        <!-- تاج الحب -->
+        <div class="crown">👑❤️👑</div>
+
+        <!-- الاسم -->
+        <div class="love-name">
+            <div class="glitch-text">MERO</div>
+        </div>
+
+        <!-- النص المتوهج -->
+        <div class="glowing-text">
+            <span>💕</span>
+            <span>حبيبة</span>
+            <span>❤️</span>
+            <span>قلبيييي</span>
+            <span>💕</span>
+        </div>
+
+        <!-- الكاونتر الرومانسي (هيتحرك بالجافاسكريبت) -->
+        <div class="romantic-counter">
+            <div class="counter-item">
+                <div class="counter-number" id="daysCounter">0</div>
+                <div class="counter-label">يوم من الحب</div>
+            </div>
+            <div class="counter-item">
+                <div class="counter-number" id="hoursCounter">0</div>
+                <div class="counter-label">ساعة من العشق</div>
+            </div>
+            <div class="counter-item">
+                <div class="counter-number" id="minutesCounter">0</div>
+                <div class="counter-label">دقيقة من الادمان</div>
+            </div>
+        </div>
+
+        <!-- رسالة الحب -->
+        <div class="love-letter">
+            <p>
+                إلى <strong>Mero</strong> 
+                <br><br>
+                ✨ أنتي القمر في ليلتي ✨
+                <br>
+                🌹 والشمس في نهاري 🌹
+                <br>
+                💫 والهواء اللي أنفاسه 💫
+                <br>
+                🌺 والنبض اللي في قلبي 🌺
+                <br><br>
+                <span style="color: #ff6b6b; font-size: 28px;">كل ثانية معاك هي عمر كامل</span>
+            </p>
+        </div>
+
+        <!-- الأزرار السحرية -->
+        <div class="magic-buttons">
+            <button class="magic-btn" onclick="revealHeart()">
+                🎁 اضغطي للمفاجأة
+            </button>
+            <button class="magic-btn secondary" onclick="createLoveStorm()">
+                🌪️ عاصفة الحب
+            </button>
+        </div>
+
+        <!-- الرسالة المخفية -->
+        <div id="secretMessage" class="hidden-message">
+            <h2>💝 بحبك اوي يا سنفورة  💝</h2>
+            <p>
+                أنتي أجمل حاجة في الكون<br>
+                وكل لحظة معاك هي قصة خيالية<br>
+                بحبك أكتر من أي كلمة في الدنيا<br>
+                <span style="font-size: 50px; display: block; margin-top: 20px;">❤️🌹❤️</span>
+            </p>
+        </div>
+
+        <!-- التوقيع -->
+        <div class="signature">
+            بحبك يا عيوني  <span>❤️</span> لاخر يوم ف عمري 
+        </div>
+    </div>
+
+    <script>
+        // إنشاء النجوم
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            for (let i = 0; i < 200; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                const size = Math.random() * 3;
+                star.style.width = size + 'px';
+                star.style.height = size + 'px';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 5 + 's';
+                starsContainer.appendChild(star);
+            }
+        }
+
+        // إنشاء قلوب 3D
+        function create3DHearts() {
+            const heartsContainer = document.getElementById('hearts3D');
+            const emojis = ['❤️', '💕', '💗', '💓', '💘', '💖', '💝', '💟'];
+            
+            for (let i = 0; i < 30; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.className = 'heart-3d';
+                    heart.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+                    heart.style.left = Math.random() * 100 + '%';
+                    heart.style.top = Math.random() * 100 + '%';
+                    heart.style.fontSize = (Math.random() * 40 + 20) + 'px';
+                    heart.style.animationDelay = Math.random() * 5 + 's';
+                    heart.style.animationDuration = (Math.random() * 5 + 5) + 's';
+                    heartsContainer.appendChild(heart);
+                }, i * 200);
+            }
+        }
+
+        // الكاونتر الرومانسي (عد تنازلي من وقت معين)
+        function updateRomanticCounter() {
+            // هنا بنحدد تاريخ بداية الحب (مثلاً 1 يناير 2024)
+            const startDate = new Date('2025-10-14T00:00:00');
+            const now = new Date();
+            const diff = now - startDate;
+            
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            
+            document.getElementById('daysCounter').textContent = days;
+            document.getElementById('hoursCounter').textContent = hours;
+            document.getElementById('minutesCounter').textContent = minutes;
+        }
+
+        // إظهار الرسالة المخفية
+        function revealHeart() {
+            const message = document.getElementById('secretMessage');
+            message.classList.toggle('show');
+            
+            // نضيف تأثير قلوب
+            for (let i = 0; i < 10; i++) {
+                setTimeout(() => {
+                    createFloatingEmoji('❤️');
+                }, i * 100);
+            }
+        }
+
+        // عاصفة الحب
+        function createLoveStorm() {
+            const emojis = ['❤️', '💕', '💗', '💓', '💘', '💖', '🌹', '✨', '⭐', '🌸'];
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const emoji = emojis[Math.floor(Math.random() * emojis.length)];
+                    createFloatingEmoji(emoji);
+                }, i * 50);
+            }
+        }
+
+        // عناصر طايرة
+        function createFloatingEmoji(emoji) {
+            const div = document.createElement('div');
+            div.className = 'floating-emoji';
+            div.innerHTML = emoji;
+            
+            const startX = Math.random() * window.innerWidth;
+            const startY = Math.random() * window.innerHeight;
+            
+            const tx = (Math.random() - 0.5) * 400;
+            const ty = -Math.random() * 500 - 200;
+            
+            div.style.left = startX + 'px';
+            div.style.top = startY + 'px';
+            div.style.setProperty('--tx', tx + 'px');
+            div.style.setProperty('--ty', ty + 'px');
+            
+            document.body.appendChild(div);
+            
+            setTimeout(() => {
+                div.remove();
+            }, 3000);
+        }
+
+        // تشغيل كل حاجة لما الصفحة تتحمل
+        window.onload = function() {
+            createStars();
+            create3DHearts();
+            updateRomanticCounter();
+            
+            // نحدث الكاونتر كل دقيقة
+            setInterval(updateRomanticCounter, 60000);
+            
+            // نضيف قلوب 3D كل شوية
+            setInterval(() => {
+                create3DHearts();
+            }, 10000);
+        };
+
+        // تأثيرات حركية للماوس
+        document.addEventListener('mousemove', function(e) {
+            const card = document.querySelector('.love-card');
+            const x = (window.innerWidth / 2 - e.pageX) / 30;
+            const y = (window.innerHeight / 2 - e.pageY) / 30;
+            card.style.transform = `rotateY(${x}deg) rotateX(${y}deg)`;
+        });
+    </script>
+
+</body>
+</html>
